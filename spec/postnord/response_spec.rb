@@ -2,7 +2,7 @@ require 'spec_helper'
 
 RSpec.describe Postnord::Response do
   let(:body) { { 'test' => 'body' } }
-  let(:data) { OpenStruct.new(status: 200, body: body.to_json) }
+  let(:data) { instance_double(Faraday::Response, status: 200, body: body.to_json) }
   subject { Postnord::Response.new(data) }
 
   describe '#code' do
